@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { useEffect, useRef } from 'react';
 import c from './config';
 import { privacy, terms } from './legal';
+import Live from './live';
 import './style.css';
 
 const features = [
@@ -38,7 +39,7 @@ function Home() {
         <div className="planet" />
         <div className="ring r1"><i /></div><div className="ring r2"><i /></div>
       </div>
-      <h1><span>Apex</span></h1>
+      <h1><span>{c.name}</span></h1>
       <p>A Discord bot that keeps your study server in tune and on time.</p>
       <a className="btn" href={c.invite}>Add to Discord</a>
     </header>
@@ -68,10 +69,10 @@ const Legal = ({ doc }) => (
 function App() {
   useScroll();
   const path = window.location.pathname.replace(/\/$/, '');
-  const page = path === '/privacy' ? <Legal doc={privacy} /> : path === '/terms' ? <Legal doc={terms} /> : <Home />;
+  const page = path === '/live' ? <Live /> : path === '/privacy' ? <Legal doc={privacy} /> : path === '/terms' ? <Legal doc={terms} /> : <Home />;
   return (<>
     <Stars />
-    <nav><a href="/"><b>{c.name}</b></a><div><a href="/#features">Features</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div></nav>
+    <nav><a href="/"><b>{c.name}</b></a><div><a href="/live">Live</a><a href="/#features">Features</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div></nav>
     {page}
     <footer><span>© 2027 {c.owner}</span><a href={`mailto:${c.email}`}>{c.email}</a></footer>
   </>);
