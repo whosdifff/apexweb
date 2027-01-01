@@ -38,7 +38,7 @@ function Home() {
         <div className="planet" />
         <div className="ring r1"><i /></div><div className="ring r2"><i /></div>
       </div>
-      <h1><span>Study</span><span>Beats</span></h1>
+      <h1><span>Apex</span></h1>
       <p>A Discord bot that keeps your study server in tune and on time.</p>
       <a className="btn" href={c.invite}>Add to Discord</a>
     </header>
