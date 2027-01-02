@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import c from './config';
 import { privacy, terms } from './legal';
 import Live from './live';
+import commands from './commands.json';
 import './style.css';
 
 const features = [
@@ -66,13 +67,22 @@ const Legal = ({ doc }) => (
   </main>
 );
 
+const Commands = () => (
+  <main className="legal">
+    <h1><em>Commands</em></h1>
+    {Object.entries(commands).map(([category, list]) => (
+      <section key={category}><h2>{category}</h2>
+        {list.map(([name, about]) => <p key={name}><code>/{name}</code> {about}</p>)}</section>))}
+  </main>
+);
+
 function App() {
   useScroll();
   const path = window.location.pathname.replace(/\/$/, '');
-  const page = path === '/live' ? <Live /> : path === '/privacy' ? <Legal doc={privacy} /> : path === '/terms' ? <Legal doc={terms} /> : <Home />;
+  const page = path === '/live' ? <Live /> : path === '/commands' ? <Commands /> : path === '/privacy' ? <Legal doc={privacy} /> : path === '/terms' ? <Legal doc={terms} /> : <Home />;
   return (<>
     <Stars />
-    <nav><a href="/"><b>{c.name}</b></a><div><a href="/live">Live</a><a href="/#features">Features</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div></nav>
+    <nav><a href="/"><b>{c.name}</b></a><div><a href="/live">Live</a><a href="/commands">Commands</a><a href="/#features">Features</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div></nav>
     {page}
     <footer><span>© 2027 {c.owner}</span><a href={`mailto:${c.email}`}>{c.email}</a></footer>
   </>);

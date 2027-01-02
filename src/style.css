@@ -40,3 +40,8 @@ button.btn{border:0;cursor:pointer;font:inherit}
 progress{width:100%;accent-color:var(--violet)}
 .ask{display:flex;gap:10px;flex-wrap:wrap}.ask input{flex:1;min-width:200px;padding:14px 20px;border-radius:99px;border:1px solid #ffffff33;background:transparent;color:inherit;font:inherit}
 ol{list-style:none;padding:0;margin-top:20px}li{padding:10px 0;border-bottom:1px solid #ffffff1c}
+select{padding:12px 18px;border-radius:99px;background:#15113a;color:inherit;font:inherit;border:1px solid #ffffff33;margin-top:16px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.controls button{width:52px;height:48px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff0d;color:inherit;font-size:18px;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:default}
+.legal h2{text-transform:capitalize}.legal section p{margin-top:8px}

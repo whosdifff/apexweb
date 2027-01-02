@@ -16,7 +16,7 @@ function readToken() {
 function login() {
   const state = crypto.randomUUID();
   sessionStorage.setItem('state', state);
-  location.href = `https://discord.com/oauth2/authorize?${new URLSearchParams({ client_id: c.clientId, response_type: 'token', scope: 'identify', state, redirect_uri: `${location.origin}/live` })}`;
+  location.href = `https://discord.com/oauth2/authorize?${new URLSearchParams({ client_id: c.clientId, response_type: 'token', scope: 'identify guilds', state, redirect_uri: `${location.origin}/live` })}`;
 }
 
 export default function Live() {
@@ -24,6 +24,7 @@ export default function Live() {
   const [data, setData] = useState(null);
   const [query, setQuery] = useState('');
   const [note, setNote] = useState('');
+  const [guild, setGuild] = useState('');
   const api = async (path, body) => {
     const res = await fetch(c.api + path, { method: body ? 'POST' : 'GET', body: body && JSON.stringify(body),
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' } });
@@ -32,16 +33,22 @@ export default function Live() {
   };
   useEffect(() => {
     if (!token) return;
-    const load = () => api('/api/state').then(setData).catch(() => setNote('The bot is offline.'));
+    const load = () => api(`/api/state?guild=${guild}`).then(setData).catch(() => setNote('The bot is offline.'));
     load();
     const timer = setInterval(load, 5000);
     return () => clearInterval(timer);
-  }, [token]);
+  }, [token, guild]);
   const request = async () => {
     if (!query.trim()) return;
     setNote('Adding…');
-    try { setNote((await api('/api/request', { query })).message); setQuery(''); }
+    try { setNote((await api('/api/request', { query, guild: data?.guild })).message); setQuery(''); }
     catch { setNote('The bot is offline.'); }
+  };
+
+  const control = async (action, value) => {
+    const res = await api('/api/control', { action, value, guild: data.guild }).catch(() => ({ message: 'The bot is offline.' }));
+    setNote(res.message);
+    api(`/api/state?guild=${data.guild}`).then(setData);
   };
 
   if (!token) return (
@@ -52,12 +59,22 @@ export default function Live() {
   return (
     <main className="legal">
       <h1><em>Live player</em></h1>
-      <p>{data?.server ? `${data.user} · ${data.server}` : 'Join a voice channel in a server with the bot.'}</p>
+      <p>{data ? `Signed in as ${data.user}` : 'Connecting…'}</p>
+      {data?.guilds?.length > 0 && <select aria-label="Server" value={data.guild} onChange={(e) => setGuild(e.target.value)}>
+        {data.guilds.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select>}
+      {data?.guilds?.length === 0 && <p>None of your servers has a music panel yet.</p>}
       <div className="now">
         {t?.art && <img src={t.art} alt="" />}
         <div><h2>{t ? t.title : 'Nothing playing right now'}</h2>
           {t && <><p>{t.artist} · requested by {t.by}</p><progress max={t.duration} value={data.position} /><p>{fmt(data.position)} / {fmt(t.duration)}</p></>}</div>
       </div>
+      <div className="controls">
+        {[['previous', '⏮', 'Previous'], ['rewind', '⏪', 'Back 10s'], [data?.paused ? 'resume' : 'pause', data?.paused ? '▶' : '⏸', 'Play or pause'], ['forward', '⏩', 'Forward 10s'], ['skip', '⏭', 'Skip'], ['shuffle', '🔀', 'Shuffle'], ['loop', '🔁', 'Loop'], ['stop', '⏹', 'Stop']]
+          .map(([action, icon, label]) => <button key={label} title={label} aria-label={label} disabled={!data?.canControl} onClick={() => control(action)}>{icon}</button>)}
+        <button aria-label="Volume down" disabled={!data?.canControl} onClick={() => control('volume', data.volume - 10)}>🔉</button>
+        <button aria-label="Volume up" disabled={!data?.canControl} onClick={() => control('volume', data.volume + 10)}>🔊</button>
+      </div>
+      {data && !data.canControl && <p>Join the bot’s voice channel to use the controls.</p>}
       <div className="ask">
         <input value={query} maxLength={300} placeholder="Song name or link" aria-label="Song request"
           onChange={(e) => setQuery(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && request()} />
