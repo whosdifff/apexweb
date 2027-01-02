@@ -8,7 +8,7 @@ export const privacy = { title: 'Privacy Policy', sections: [
   ['Audio server', 'Playback is handled by a Lavalink audio server, which may be run by a third party. It receives song searches and the voice connection details needed to play audio.'],
   ['Profiles', 'The bio, birthday, pronouns, school, color and badges on your profile are stored with your user ID. Other users can see them with the profile command.'],
   ['Playback', 'Song queues, requester names and 24/7 channel settings are saved so music can resume after a restart.'],
-  ['Messages', `If text commands are on, ${c.name} receives messages in channels it can see so it can find commands. It does not save ordinary chat messages. Details you type in a class command, such as subject, day, time, room and reminder settings, are saved in our database. Ticket conversations are private threads stored by Discord.`],
+  ['Messages', `${c.name} only reads the content of messages that mention it, and direct interactions with it. It does not save ordinary chat messages. Details you type in a class command, such as subject, day, time, room and reminder settings, are saved in our database. Ticket conversations are private threads stored by Discord.`],
   ['How we use it', 'Only to run the features you ask for, such as playing music and sending class reminders. We do not sell your data or use it for advertising.'],
   ['Other services', 'The bot runs through Discord. Song searches and links are sent to the music source, such as SoundCloud, to play audio. Error logs may be kept to fix problems.'],
   ['How long we keep it', 'Class entries stay until you remove them with /class remove, or the bot is removed from that server. Your timezone stays until you ask us to delete it.'],

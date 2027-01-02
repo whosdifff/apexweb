@@ -1,0 +1,13 @@
+--- a/src/auth.js
++++ b/src/auth.js
+@@ -9,7 +9,9 @@
+ }
+ // Discord returns to /live with the token in the URL hash
+ const hash = new URLSearchParams(location.hash.slice(1));
+-if (hash.get('access_token') && hash.get('state') === sessionStorage.getItem('state')) {
++const expected = sessionStorage.getItem('state');
++if (hash.get('access_token') && expected && hash.get('state') === expected) {
++  sessionStorage.removeItem('state');
+   sessionStorage.setItem('token', hash.get('access_token'));
+   location.replace(sessionStorage.getItem('next') || '/live');
+ }
