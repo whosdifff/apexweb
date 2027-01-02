@@ -45,3 +45,21 @@ select{padding:12px 18px;border-radius:99px;background:#15113a;color:inherit;fon
 .controls button{width:52px;height:48px;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff0d;color:inherit;font-size:18px;cursor:pointer}
 .controls button:disabled{opacity:.35;cursor:default}
 .legal h2{text-transform:capitalize}.legal section p{margin-top:8px}
+.player{max-width:520px;margin:auto;padding:50px 5vw 90px;text-align:center}
+.player h1 em{font-size:clamp(46px,9vw,72px);line-height:1}.dim{color:var(--dim)}
+.panel{margin-top:24px;padding:22px;border-radius:28px;background:#0d0b1ecc;border:1px solid #ffffff1f;box-shadow:0 30px 80px #0008,0 0 60px #8b5cf622}
+.cover{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#07060f;display:grid;place-items:center;margin-bottom:18px}
+.cover>*{grid-area:1/1}.cover img{width:100%;height:100%;object-fit:cover}
+.cover span{font:800 clamp(48px,12vw,76px) Outfit,sans-serif;text-transform:uppercase;text-shadow:0 0 30px #c4a5ff;z-index:1}
+.flare{width:80%;aspect-ratio:1;background:#d9ccff55;clip-path:polygon(50% 0,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0 50%,46% 46%);animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.4;transform:scale(.92)}}
+.panel h2{font-size:24px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}
+.times{display:flex;justify-content:space-between;font-size:13px;color:var(--dim)}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+.pad button{aspect-ratio:1.25;display:grid;place-items:center;border-radius:16px;border:1px solid #ffffff1a;background:#ffffff0d;color:var(--ink);cursor:pointer;transition:.2s}
+.pad button.main{background:linear-gradient(135deg,var(--violet),#4f46e5);border:0}
+.pad button:hover:enabled{transform:translateY(-3px);box-shadow:0 8px 24px #8b5cf666}
+.pad button:focus-visible{outline:2px solid var(--cyan)}.pad button:disabled{opacity:.35;cursor:default}
+.pad svg{width:24px;height:24px;fill:currentColor}
+.panel select{width:100%;margin:0 0 12px}.panel .ask input{min-width:150px}
+@media(prefers-reduced-motion:reduce){.flare{animation:none}}
