@@ -63,3 +63,17 @@ select{padding:12px 18px;border-radius:99px;background:#15113a;color:inherit;fon
 .pad svg{width:24px;height:24px;fill:currentColor}
 .panel select{width:100%;margin:0 0 12px}.panel .ask input{min-width:150px}
 @media(prefers-reduced-motion:reduce){.flare{animation:none}}
+.player{max-width:1100px}
+.deck{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:24px;align-items:start;margin-top:24px}
+.deck .panel{margin:0}
+.queue{text-align:left;padding:22px;border-radius:28px;background:#0d0b1ecc;border:1px solid #ffffff1f}
+.queue h2{font-size:22px;font-weight:500}.queue ol{max-height:720px;overflow-y:auto;margin-top:12px}
+.queue li{display:flex;gap:12px;align-items:center}.queue li>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.queue b,.queue small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.queue b{font-weight:500;font-size:16px}
+.queue li code{min-width:40px;text-align:center;padding:2px 8px}
+img{max-width:100%}code{overflow-wrap:anywhere}
+@media(max-width:860px){.deck{grid-template-columns:minmax(0,1fr);max-width:520px;margin-inline:auto}.queue ol{max-height:420px}}
+@media(max-width:600px){nav{justify-content:center;padding:12px 4vw}nav div{flex-wrap:wrap;justify-content:center;gap:6px 14px;font-size:14px}
+ footer{justify-content:center;text-align:center}.features,.end,.legal{padding:64px 6vw}.player{padding:32px 4vw 60px}
+ .panel,.queue{padding:14px;border-radius:20px}.pad{gap:6px}.pad button{border-radius:12px}.pad svg{width:20px;height:20px}
+ .ask .btn{width:100%}.hero{min-height:80vh}}

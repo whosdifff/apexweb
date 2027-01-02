@@ -80,6 +80,7 @@ export default function Live() {
         {data.guilds.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select>}
       {data?.guilds?.length === 0 && <p className="dim">None of your servers has a music panel yet.</p>}
 
+      <div className="deck">
       <div className="panel">
         <div className={`cover ${t ? '' : 'idle'}`}>
           {t?.art ? <img src={t.art.replace('-large.', '-t500x500.')} alt={`Cover of ${t.title}`} />
@@ -113,7 +114,13 @@ export default function Live() {
         <p role="status" className="dim">{note || (data && !data.canControl ? 'Join the bot’s voice channel to use the controls.' : '')}</p>
       </div>
 
-      <ol>{data?.queue?.map((q, i) => <li key={i}><code>[ {i + 1} ]</code> {q.title} <small className="dim">· {q.by}</small></li>)}</ol>
+      <aside className="queue">
+        <h2>Up next <small className="dim">{data?.queue?.length || 0}</small></h2>
+        {data?.queue?.length ? <ol>{data.queue.map((q, i) => (
+          <li key={i}><code>{i + 1}</code><div><b>{q.title}</b><small className="dim">{q.artist} · {q.by}</small></div><span className="dim">{fmt(q.duration)}</span></li>))}</ol>
+          : <p className="dim">The queue is empty. Add a song to fill it.</p>}
+      </aside>
+      </div>
     </main>
   );
 }
