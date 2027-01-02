@@ -1,9 +1,9 @@
 // Edit these before you deploy
 export default {
   name: 'Apex',
-  owner: 'YOUR NAME',
-  email: 'you@example.com',
-  invite: 'https://discord.com/oauth2/authorize?client_id=YOUR_CLIENT_ID',
+  owner: 'whosdifff',
+  email: 'hadiiff09@gmail.com',
+  invite: 'https://discord.com/oauth2/authorize?client_id=1030852835912470588&permissions=2252336688131136&integration_type=0&scope=bot+applications.commands',
   clientId: 'YOUR_CLIENT_ID',
   api: 'https://YOUR-BOT-API-ADDRESS',
   updated: '1 January 2027',
