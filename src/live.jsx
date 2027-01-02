@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import c from './config';
+import { api, getToken, login, logout } from './auth';
 
 // Line icons drawn to match the Discord panel
 const ICONS = {
@@ -15,34 +16,12 @@ const FILTERS = [['off', 'Filters off'], ['bassboost', 'Bass boost'], ['nightcor
 
 const fmt = (ms) => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
 
-// Discord sends the token back in the URL hash after login
-function readToken() {
-  const hash = new URLSearchParams(location.hash.slice(1));
-  if (hash.get('access_token') && hash.get('state') === sessionStorage.getItem('state')) {
-    sessionStorage.setItem('token', hash.get('access_token'));
-    history.replaceState(null, '', '/live');
-  }
-  return sessionStorage.getItem('token');
-}
-
-function login() {
-  const state = crypto.randomUUID();
-  sessionStorage.setItem('state', state);
-  location.href = `https://discord.com/oauth2/authorize?${new URLSearchParams({ client_id: c.clientId, response_type: 'token', scope: 'identify guilds', state, redirect_uri: `${location.origin}/live` })}`;
-}
-
 export default function Live() {
-  const [token, setToken] = useState(readToken);
+  const token = getToken();
   const [data, setData] = useState(null);
   const [query, setQuery] = useState('');
   const [note, setNote] = useState('');
   const [guild, setGuild] = useState('');
-  const api = async (path, body) => {
-    const res = await fetch(c.api + path, { method: body ? 'POST' : 'GET', body: body && JSON.stringify(body),
-      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' } });
-    if (res.status === 401) { sessionStorage.removeItem('token'); setToken(null); }
-    return res.json();
-  };
   useEffect(() => {
     if (!token) return;
     const load = () => api(`/api/state?guild=${guild}`).then(setData).catch(() => setNote('The bot is offline.'));
@@ -54,18 +33,18 @@ export default function Live() {
     if (!query.trim()) return;
     setNote('Adding…');
     try { setNote((await api('/api/request', { query, guild: data?.guild })).message); setQuery(''); }
-    catch { setNote('The bot is offline.'); }
+    catch (e) { setNote(e.message); }
   };
 
   const control = async (action, value) => {
-    const res = await api('/api/control', { action, value, guild: data.guild }).catch(() => ({ message: 'The bot is offline.' }));
+    const res = await api('/api/control', { action, value, guild: data.guild }).catch((e) => ({ message: e.message }));
     setNote(res.message);
     api(`/api/state?guild=${data.guild}`).then(setData);
   };
 
   if (!token) return (
     <main className="legal"><h1><em>Live player</em></h1><p>See what is playing and request songs.</p>
-      <button className="btn" onClick={login}>Log in with Discord</button></main>
+      <button className="btn" onClick={() => login()}>Log in with Discord</button></main>
   );
   const t = data?.track;
   const button = (action, icon, label, value, main) => (
@@ -75,7 +54,7 @@ export default function Live() {
   return (
     <main className="player">
       <h1><em>Live player</em></h1>
-      <p className="dim">{data ? `Signed in as ${data.user}` : 'Connecting…'}</p>
+      <p className="dim">{data ? `Signed in as ${data.user}` : 'Connecting…'} · <button className="link" onClick={logout}>Log out</button></p>
       {data?.guilds?.length > 0 && <select aria-label="Server" value={data.guild} onChange={(e) => setGuild(e.target.value)}>
         {data.guilds.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select>}
       {data?.guilds?.length === 0 && <p className="dim">None of your servers has a music panel yet.</p>}
@@ -102,6 +81,8 @@ export default function Live() {
           {button('shuffle', 'shuffle', 'Shuffle')}
           {button('forward', 'forward', 'Forward 10 seconds')}
         </div>
+        <div className="volume"><span>Volume</span><progress max="100" value={data?.volume ?? 0} /><b>{data?.volume ?? 0}%</b></div>
+        <button className={`stay ${data?.stay ? 'on' : ''}`} disabled={!data?.canControl} aria-pressed={!!data?.stay} onClick={() => control('247')}>24/7 {data?.stay ? 'on' : 'off'}</button>
         <select aria-label="Filter" value="" disabled={!data?.canControl || !t} onChange={(e) => control('filter', e.target.value)}>
           <option value="" disabled>Filters</option>
           {FILTERS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}

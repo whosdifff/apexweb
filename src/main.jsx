@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import c from './config';
 import { privacy, terms } from './legal';
 import Live from './live';
+import Profile from './profile';
 import commands from './commands.json';
 import './style.css';
 
@@ -45,6 +46,10 @@ function Home() {
       <a className="btn" href={c.invite}>Add to Discord</a>
     </header>
     <div className="marquee" aria-hidden="true"><div>{'Music ✦ Reminders ✦ Focus ✦ '.repeat(12)}</div></div>
+    <section className="steps reveal">
+      {[['1', 'Invite', 'Add the bot to your server.'], ['2', 'Set up', 'Run /setup-music.'], ['3', 'Study', 'Play music and save your classes.']].map(([n, t, d]) => (
+        <div key={n}><b>{n}</b><h3>{t}</h3><p>{d}</p></div>))}
+    </section>
     <main className="features" id="features">
       <h2 className="reveal"><em>What it does</em></h2>
       {features.map(([title, text, cmd]) => (
@@ -79,10 +84,10 @@ const Commands = () => (
 function App() {
   useScroll();
   const path = window.location.pathname.replace(/\/$/, '');
-  const page = path === '/live' ? <Live /> : path === '/commands' ? <Commands /> : path === '/privacy' ? <Legal doc={privacy} /> : path === '/terms' ? <Legal doc={terms} /> : <Home />;
+  const page = path === '/live' ? <Live /> : path === '/profile' ? <Profile /> : path === '/commands' ? <Commands /> : path === '/privacy' ? <Legal doc={privacy} /> : path === '/terms' ? <Legal doc={terms} /> : <Home />;
   return (<>
     <Stars />
-    <nav><a href="/"><b>{c.name}</b></a><div><a href="/live">Live</a><a href="/commands">Commands</a><a href="/#features">Features</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div></nav>
+    <nav><a href="/"><b>{c.name}</b></a><div><a href="/live">Live</a><a href="/commands">Commands</a><a href="/profile">Profile</a><a href="/#features">Features</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></div></nav>
     {page}
     <footer><span>© 2027 {c.owner}</span><a href={`mailto:${c.email}`}>{c.email}</a></footer>
   </>);
